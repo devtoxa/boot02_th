@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>thymeleaf example</title>
+</head>
+<body>
+index <br>
+<table>
+    <thead>
+    <tr>
+        <th>번호</th>
+        <th>제목</th>
+        <th>작성자</th>
+        <th>작성일</th>
+        <th>조회수</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${#lists.size(boards)>0}" th:each="board : ${boards}">
+        <td th:text="${board.num}"></td>
+        <td th:text="${board.title}"></td>
+        <td th:text="${board.writer}"></td>
+        <!--        <td th:text="${board.regdate}"></td>-->
+        <td th:text="${#dates.format(board.regdate,'yyyy-MM-dd')}"></td>
+        <td th:text="${board.hitcount}"></td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

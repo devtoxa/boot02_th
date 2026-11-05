@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>블로그 글목록</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css">
+</head>
+<body>
+<div class="p-5 mb-5 text-center bg-success text-light">
+    <h1 class="mb-3">My Blog</h1>
+    <h4 class="mb-3">블로그에 오신 것을 환영합니다.</h4>
+</div>
+<div class="container">
+    <button class="btn btn-secondary btn-sm mb-3" th:onclick="|location.href='@{/new-article}'|">
+        글 등록
+    </button>
+    <button class="btn btn-secondary btn-sm mb-3" th:onclick="|location.href='@{/articles}'|">
+        글 목록
+    </button>
+    <button id="modify-btn" type="button" class="btn btn-warning btn-sm mb-3"
+            th:onclick="|location.href='@{/new-article?id={articleId}(articleId=${article.id})}'|">수정
+    </button>
+    <button id="delete-btn" type="button" class="btn btn-danger  btn-sm mb-3">삭제</button>
+</div>
+<div class="container mb-1">
+    <div class="row">
+        <div class="col-lg-8">
+            <article>
+                <input type="hidden" id="article-id" name="article-id" th:value="${article.id}">
+                <header class="mb-4">
+                    <h1 class="fw-bolder mb-1" th:text="${article.title}"></h1>
+                    <div th:text="|Posted on ${article.created_at}|"></div>
+                    <div th:text="|Updated on ${article.updated_at}|"></div>
+                </header>
+                <section class="mb-5">
+                    <p style="white-space: pre-wrap;" class="fs-5 mb-4" th:text="${article.content}"></p>
+                </section>
+            </article>
+        </div>
+    </div>
+    <!--    <table class="table">-->
+    <!--        <thead>-->
+    <!--        <tr>-->
+    <!--            <th style="width:50%">-->
+    <!--                제목-->
+    <!--            </th>-->
+    <!--            <th style="width:25%">-->
+    <!--                작성일-->
+    <!--            </th>-->
+    <!--            <th style="width:25%">-->
+    <!--                수정일-->
+    <!--            </th>-->
+    <!--        </tr>-->
+    <!--        </thead>-->
+    <!--        <tbody>-->
+    <!--        <tr>-->
+    <!--            <td th:text="${article.title}">-->
+
+    <!--            </td>-->
+    <!--            <td th:text="${#temporals.format(article.created_at,'yyyy.MM.dd')}"></td>-->
+    <!--            <td th:text="${#temporals.format(article.updated_at,'yyyy.MM.dd')}"></td>-->
+    <!--        </tr>-->
+    <!--        <tr>-->
+    <!--           <th colspan="3" >내용</th>-->
+    <!--        </tr>-->
+    <!--        <tr>-->
+    <!--            <td colspan="3" th:text="${article.content}"></td>-->
+    <!--        </tr>-->
+    <!--        </tbody>-->
+    <!--    </table>-->
+    <script src="/js/article.js">
+
+    </script>
+</div>
+</body>
+</html>
